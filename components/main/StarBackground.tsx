@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PointMaterial, Points } from "@react-three/drei";
 import type { Points as ThreePoints } from "three";
+import { useReducedMotion } from "framer-motion";
 
 function generateSpherePoints(count: number, radius: number) {
   const points = new Float32Array(count * 3);
@@ -24,15 +25,28 @@ function generateSpherePoints(count: number, radius: number) {
 
 const StarBackground = () => {
   const ref = useRef<ThreePoints>(null);
-  const sphere = useMemo(() => generateSpherePoints(5000, 1.2), []);
+  const prefersReducedMotion = useReducedMotion();
+  const [starCount, setStarCount] = useState(1600);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1440px)");
+    const update = () => setStarCount(mediaQuery.matches ? 2200 : 1600);
+
+    update();
+    mediaQuery.addEventListener("change", update);
+
+    return () => mediaQuery.removeEventListener("change", update);
+  }, []);
+
+  const sphere = useMemo(() => generateSpherePoints(starCount, 1.2), [starCount]);
 
   useFrame((_, delta) => {
-    if (!ref.current) {
+    if (!ref.current || prefersReducedMotion) {
       return;
     }
 
-    ref.current.rotation.x -= delta / 14;
-    ref.current.rotation.y -= delta / 20;
+    ref.current.rotation.x -= delta / 32;
+    ref.current.rotation.y -= delta / 42;
   });
 
   return (
@@ -52,7 +66,11 @@ const StarBackground = () => {
 
 const StarsCanvas = () => (
   <div className="fixed inset-0 z-[1] h-auto w-full opacity-90">
-    <Canvas camera={{ position: [0, 0, 1] }}>
+    <Canvas
+      camera={{ position: [0, 0, 1] }}
+      dpr={[1, 1.05]}
+      gl={{ powerPreference: "low-power", antialias: false }}
+    >
       <Suspense fallback={null}>
         <StarBackground />
       </Suspense>

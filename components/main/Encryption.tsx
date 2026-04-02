@@ -6,7 +6,6 @@ import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import { slideInFromTop } from "@/utils/motion";
 import Image from "next/image";
 import InteractiveTilt from "../sub/InteractiveTilt";
-import OptimizedVideo from "../sub/OptimizedVideo";
 
 const PerformancePulse = dynamic(() => import("../sub/PerformancePulse"), {
   ssr: false,
@@ -162,17 +161,6 @@ const Encryption = () => {
             </div>
           </div>
         </InteractiveTilt>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-      >
-        <OptimizedVideo
-          src="/encryption.webm"
-          posterClassName="opacity-15"
-          className="h-full w-full opacity-15"
-        />
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 interface PreloaderProps {
   dismissible?: boolean;
@@ -13,6 +13,7 @@ export default function Preloader({
   dismissible = true,
 }: PreloaderProps) {
   const [visible, setVisible] = useState(true);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!dismissible) {
@@ -22,7 +23,9 @@ export default function Preloader({
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     function finishLoading() {
-      timeoutId = setTimeout(() => setVisible(false), 1350);
+      timeoutId = setTimeout(() => {
+        setVisible(false);
+      }, prefersReducedMotion ? 0 : 180);
     }
 
     if (document.readyState === "complete") {
@@ -35,9 +38,11 @@ export default function Preloader({
       if (timeoutId) {
         clearTimeout(timeoutId);
       }
-      window.removeEventListener("load", finishLoading);
+      if (typeof finishLoading === "function") {
+        window.removeEventListener("load", finishLoading);
+      }
     };
-  }, [dismissible]);
+  }, [dismissible, prefersReducedMotion]);
 
   return (
     <AnimatePresence>
@@ -50,17 +55,9 @@ export default function Preloader({
         >
           <div className="preloader-grid absolute inset-0 opacity-40" />
           <div className="preloader-vignette absolute inset-0" />
-          <motion.div
+          <div
             aria-hidden="true"
-            className="absolute h-[26rem] w-[26rem] rounded-full border border-cyan-300/15"
-            animate={{ scale: [0.92, 1.05, 0.92], opacity: [0.4, 0.8, 0.4] }}
-            transition={{ duration: 3.2, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-          />
-          <motion.div
-            aria-hidden="true"
-            className="absolute h-[18rem] w-[18rem] rounded-full border border-orange-300/15"
-            animate={{ scale: [1.08, 0.94, 1.08], opacity: [0.2, 0.45, 0.2] }}
-            transition={{ duration: 2.8, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+            className="absolute h-[24rem] w-[24rem] rounded-full border border-cyan-300/10"
           />
 
           <div className="relative z-[2] flex w-full max-w-3xl flex-col items-center gap-6 px-6 text-center">
@@ -78,16 +75,10 @@ export default function Preloader({
                 <motion.span
                   key={`${letter}-${index}`}
                   initial={{ y: 28, opacity: 0 }}
-                  animate={{ y: [0, -6, 0], opacity: 1 }}
+                  animate={{ y: 0, opacity: 1 }}
                   transition={{
                     opacity: { duration: 0.35, delay: index * 0.04 },
-                    y: {
-                      duration: 1.8,
-                      delay: index * 0.05,
-                      repeat: Number.POSITIVE_INFINITY,
-                      repeatDelay: 0.2,
-                      ease: "easeInOut",
-                    },
+                    y: { duration: 0.45, delay: index * 0.05, ease: "easeOut" },
                   }}
                   className={letter === " " ? "mx-1 sm:mx-2" : "shrink-0"}
                 >
@@ -110,8 +101,8 @@ export default function Preloader({
               <motion.div
                 className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,rgba(121,249,255,0.95),rgba(255,122,89,0.95))]"
                 initial={{ x: "-100%" }}
-                animate={{ x: ["-100%", "0%", "100%"] }}
-                transition={{ duration: 1.6, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+                animate={{ x: "90%" }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
                 style={{ width: "55%" }}
               />
             </div>

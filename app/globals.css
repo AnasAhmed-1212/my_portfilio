@@ -16,6 +16,8 @@
   --accent-violet: #6f6cff;
   --pointer-x: -400px;
   --pointer-y: -400px;
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Trebuchet MS", "Avenir Next", Arial, sans-serif;
   --font-preloader: "MOHO", var(--font-display), sans-serif;
 }
 
@@ -232,11 +234,14 @@ body::after {
 }
 
 .optimized-video,
-.optimized-video > div,
 .optimized-video video,
-.optimized-video iframe {
+.optimized-video source {
   height: 100% !important;
   width: 100% !important;
+}
+
+.optimized-video {
+  object-fit: cover;
 }
 
 .optimized-video video {
@@ -294,5 +299,28 @@ body::after {
   body::before,
   body::after {
     opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .floating-orb,
+  .pulse-border {
+    animation: none !important;
+  }
+
+  body::after {
+    opacity: 0;
   }
 }

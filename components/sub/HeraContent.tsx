@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useSpring } from "framer-motion";
+import { motion, useReducedMotion, useSpring } from "framer-motion";
 import {
   slideInFromLeft,
   slideInFromRight,
@@ -11,6 +11,7 @@ import Image from "next/image";
 import InteractiveTilt from "./InteractiveTilt";
 
 export default function HeroContent() {
+  const prefersReducedMotion = useReducedMotion();
   const imageX = useSpring(0, { stiffness: 80, damping: 16 });
   const imageY = useSpring(0, { stiffness: 80, damping: 16 });
 
@@ -19,6 +20,10 @@ export default function HeroContent() {
       initial="hidden"
       animate="visible"
       onMouseMove={(event) => {
+        if (prefersReducedMotion) {
+          return;
+        }
+
         const bounds = event.currentTarget.getBoundingClientRect();
         const x = event.clientX - bounds.left;
         const y = event.clientY - bounds.top;
@@ -26,6 +31,10 @@ export default function HeroContent() {
         imageY.set((y - bounds.height / 2) * 0.03);
       }}
       onMouseLeave={() => {
+        if (prefersReducedMotion) {
+          return;
+        }
+
         imageX.set(0);
         imageY.set(0);
       }}
@@ -110,7 +119,7 @@ export default function HeroContent() {
 
       <motion.div
         variants={slideInFromRight(0.8)}
-        style={{ x: imageX, y: imageY }}
+        style={{ x: prefersReducedMotion ? 0 : imageX, y: prefersReducedMotion ? 0 : imageY }}
         className="relative z-[2] flex h-full w-full items-center justify-center"
       >
         <div className="absolute h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(121,249,255,0.18),transparent_65%)] blur-3xl md:h-80 md:w-80" />

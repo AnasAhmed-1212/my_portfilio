@@ -1,20 +1,7 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/main/Navbar";
+import ClientLayoutChrome from "./ClientLayoutChrome";
 import Footer from "@/components/main/Footer";
-import Preloader from "@/components/main/Preloader";
-import VisualEffects from "@/components/main/VisualEffects";
-
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-});
-
-const displayFont = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-});
 
 export const metadata: Metadata = {
   title: "Anas Ahmed Portfolio",
@@ -27,14 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${bodyFont.variable} ${displayFont.variable}`}
-    >
+    <html lang="en">
       <body className="theme-shell font-body overflow-x-hidden overflow-y-scroll text-white antialiased">
-        <Preloader />
-        <VisualEffects />
-        <Navbar />
+        <ClientLayoutChrome />
         {children}
         <Footer />
       </body>

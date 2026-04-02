@@ -1,11 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useInView } from "react-intersection-observer";
-
-const ReactPlayer = dynamic(() => import("react-player"), {
-  ssr: false,
-});
+import { useReducedMotion } from "framer-motion";
 
 interface OptimizedVideoProps {
   src: string;
@@ -20,30 +16,29 @@ export default function OptimizedVideo({
   posterClassName,
   priority = false,
 }: OptimizedVideoProps) {
+  const prefersReducedMotion = useReducedMotion();
   const { ref, inView } = useInView({
     rootMargin: priority ? "0px" : "320px 0px",
     triggerOnce: true,
     initialInView: priority,
   });
 
-  const shouldLoad = priority || inView;
+  const shouldLoad = !prefersReducedMotion && (priority || inView);
 
   return (
     <div ref={ref} className={className}>
       {shouldLoad ? (
-        <ReactPlayer
-          src={src}
-          playing
+        <video
+          autoPlay
           muted
           loop
           playsInline
           preload={priority ? "auto" : "metadata"}
-          disablePictureInPicture
           controls={false}
-          width="100%"
-          height="100%"
           className="optimized-video"
-        />
+        >
+          <source src={src} type="video/webm" />
+        </video>
       ) : (
         <div
           aria-hidden="true"

@@ -105,9 +105,9 @@ export const Skill_data = [
       link: "https://facebook.com",
     },
     {
-      name: "Discord",
-      src: "/discord.svg",
-      link: "https://discord.com",
+      name: "LinkedIn",
+      src: "/linkedin.svg",
+      link: "https://linkedin.com",
     },
   ] satisfies SocialLink[];
   

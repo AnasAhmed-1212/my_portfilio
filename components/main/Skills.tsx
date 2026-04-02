@@ -7,7 +7,6 @@ import {
 } from "@/constants";
 import SkillDataProvider from "../sub/SkillDataProvider";
 import SkillText from "../sub/SkillText";
-import OptimizedVideo from "../sub/OptimizedVideo";
 
 const Skills = () => {
   const groups = [
@@ -24,7 +23,7 @@ const Skills = () => {
         <SkillText />
 
         <div className="grid w-full gap-6 md:gap-8">
-          {groups.map((group, groupIndex) => (
+          {groups.map((group) => (
             <div
               key={group.title}
               className="glass-panel pulse-border rounded-[32px] px-5 py-6 md:px-7"
@@ -37,13 +36,12 @@ const Skills = () => {
                 <span className="accent-line h-px flex-1" />
               </div>
               <div className="flex flex-wrap items-center justify-center gap-4 md:gap-5">
-                {group.items.map((image, index) => (
+                {group.items.map((image) => (
                   <SkillDataProvider
                     key={`${group.title}-${image.skill_name}`}
                     src={image.Image}
                     width={image.width}
                     height={image.height}
-                    index={index + groupIndex * 2}
                     name={image.skill_name}
                   />
                 ))}
@@ -56,14 +54,6 @@ const Skills = () => {
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-[10%] top-20 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(121,249,255,0.25),transparent_70%)] blur-3xl" />
         <div className="absolute bottom-24 right-[8%] h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(255,122,89,0.2),transparent_70%)] blur-3xl" />
-      </div>
-
-      <div className="pointer-events-none absolute inset-0 z-[1]">
-        <OptimizedVideo
-          src="/cards-video.webm"
-          posterClassName="opacity-10"
-          className="h-full w-full opacity-10"
-        />
       </div>
     </section>
   );
